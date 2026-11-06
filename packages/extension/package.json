@@ -1,8 +1,10 @@
 {
-    "name": "vscode-smt",
-    "description": "Language server for SMT-LIB 2.7 scripts with Z3 extensions: diagnostics, sort checking, completion, hover, navigation and formatting.",
-    "version": "0.0.1",
-    "displayName": "SMT-LIB Language Support",
+    "name": "smt-z3",
+    "displayName": "SMT Z3",
+    "description": "VS Code extension for SMT-LIB 2.7 scripts with Z3 solver integration via WebAssembly and Language Server support (diagnostics, sort checking, completion, hover, navigation and formatting).",
+    "icon": "images/logo.png",
+    "version": "5.4.0",
+    "publisher": "Soaibuzzaman",
     "type": "module",
     "engines": {
         "vscode": "^1.67.0"
@@ -10,14 +12,36 @@
     "categories": [
         "Programming Languages"
     ],
+    "keywords": [
+        "smt",
+        "smt-lib",
+        "z3",
+        "smt2",
+        "smt-lib-v2"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/soaibsafi/smt-z3-vscode/.git"
+    },
+    "author": {
+        "email": "soaibuzzaman@uni-weimar.de",
+        "name": "Soaibuzzaman"
+    },
+    "license": "MIT",
+    "bugs": {
+        "url": "https://github.com/soaibsafi/smt-z3-vscode/issues"
+    },
+    "homepage": "https://github.com/soaibsafi/smt-z3-vscode/#readme",
     "contributes": {
         "languages": [
             {
                 "id": "smt",
                 "aliases": [
                     "SMT-LIB",
+                    "SMT",
                     "smt",
-                    "smt2"
+                    "smt2",
+                    "smt-lib"
                 ],
                 "extensions": [
                     ".smt2"
@@ -32,11 +56,54 @@
                 "path": "syntaxes/smt.tmLanguage.json"
             }
         ],
+        "configuration": [
+            {
+                "type": "object",
+                "title": "SMT-Z3 Configuration",
+                "properties": {
+                    "smt-z3.enableLsp": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Enable the experimental SMT-LIB / Z3 Language Server (diagnostics, sort checking, completion, hover, navigation, and formatting)."
+                    },
+                    "smt-z3.timeout": {
+                        "type": "number",
+                        "default": 60000,
+                        "description": "Timeout in milliseconds for SMT-Z3 execution."
+                    },
+                    "smt-z3.showCurrentLineCodeLens": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Show Execute/Stop CodeLens button on the current line."
+                    },
+                    "smt-z3.showSolveTime": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Show the timestamp of the last solve operation and the time taken."
+                    }
+                }
+            }
+        ],
         "commands": [
             {
-                "command": "smt.restartServer",
-                "title": "SMT-LIB: Restart Language Server",
-                "category": "SMT-LIB"
+                "command": "smt2.run",
+                "title": "Execute Z3",
+                "category": "SMT-Z3"
+            },
+            {
+                "command": "smt2.stop",
+                "title": "Stop Z3",
+                "category": "SMT-Z3"
+            },
+            {
+                "command": "smt2.openSettings",
+                "title": "Open Settings",
+                "category": "SMT-Z3"
+            },
+            {
+                "command": "smt2.restartServer",
+                "title": "Restart Language Server",
+                "category": "SMT-Z3"
             }
         ]
     },
@@ -56,7 +123,8 @@
     "dependencies": {
         "smt-language": "0.0.1",
         "vscode-languageclient": "~9.0.1",
-        "vscode-languageserver": "~9.0.1"
+        "vscode-languageserver": "~9.0.1",
+        "z3-solver": "^5.3.3"
     },
     "devDependencies": {
         "@types/vscode": "~1.67.0",

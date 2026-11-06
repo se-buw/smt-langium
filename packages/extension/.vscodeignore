@@ -1,2 +1,9 @@
 .vscode/**
 .vscode-test/**
+src/**
+tsconfig.json
+*.tsbuildinfo
+esbuild.mjs
+langium-quickstart.md
+**/*.map
+node_modules/**
