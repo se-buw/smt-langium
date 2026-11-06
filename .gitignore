@@ -6,8 +6,9 @@ node_modules/
 dist/
 out/
 **/src/generated
-syntaxes/
+packages/extension/syntaxes/
 *.tsbuildinfo
 *.vsix
 test/resources/
 .DS_Store
+resources/

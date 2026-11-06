@@ -1,51 +1,61 @@
-import type { AstNode, LangiumCoreServices, LangiumDocument } from 'langium';
-import chalk from 'chalk';
-import * as path from 'node:path';
-import * as fs from 'node:fs';
+import type { LangiumCoreServices, LangiumDocument } from 'langium';
 import { URI } from 'langium';
+import chalk from 'chalk';
+import * as fs from 'node:fs/promises';
+import * as path from 'node:path';
+import type { Diagnostic } from 'vscode-languageserver-types';
 
+/** Recursively collects the files with one of the given extensions below `target` (or `target` itself). */
+export async function findFiles(target: string, extensions: readonly string[]): Promise<string[]> {
+    const stat = await fs.stat(target);
+    if (stat.isFile()) return [path.resolve(target)];
+    const result: string[] = [];
+    for (const entry of await fs.readdir(target, { withFileTypes: true })) {
+        if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+        const full = path.join(target, entry.name);
+        if (entry.isDirectory()) result.push(...await findFiles(full, extensions));
+        else if (extensions.includes(path.extname(entry.name))) result.push(path.resolve(full));
+    }
+    return result;
+}
+
+/** Loads and validates the given files. */
+export async function buildDocuments(files: string[], services: LangiumCoreServices): Promise<LangiumDocument[]> {
+    const documents = await Promise.all(files.map(f => services.shared.workspace.LangiumDocuments.getOrCreateDocument(URI.file(f))));
+    await services.shared.workspace.DocumentBuilder.build(documents, { validation: true });
+    return documents;
+}
+
+/** Loads and validates a single file, exiting with an error message if it cannot be read. */
 export async function extractDocument(fileName: string, services: LangiumCoreServices): Promise<LangiumDocument> {
     const extensions = services.LanguageMetaData.fileExtensions;
     if (!extensions.includes(path.extname(fileName))) {
-        console.error(chalk.yellow(`Please choose a file with one of these extensions: ${extensions}.`));
+        console.error(chalk.yellow(`Please choose a file with one of these extensions: ${extensions.join(', ')}.`));
         process.exit(1);
     }
-
-    if (!fs.existsSync(fileName)) {
+    try {
+        await fs.access(fileName);
+    } catch {
         console.error(chalk.red(`File ${fileName} does not exist.`));
         process.exit(1);
     }
-
-    const document = await services.shared.workspace.LangiumDocuments.getOrCreateDocument(URI.file(path.resolve(fileName)));
-    await services.shared.workspace.DocumentBuilder.build([document], { validation: true });
-
-    const validationErrors = (document.diagnostics ?? []).filter(e => e.severity === 1);
-    if (validationErrors.length > 0) {
-        console.error(chalk.red('There are validation errors:'));
-        for (const validationError of validationErrors) {
-            console.error(chalk.red(
-                `line ${validationError.range.start.line + 1}: ${validationError.message} [${document.textDocument.getText(validationError.range)}]`
-            ));
-        }
-        process.exit(1);
-    }
-
+    const [document] = await buildDocuments([path.resolve(fileName)], services);
     return document;
 }
 
-export async function extractAstNode<T extends AstNode>(fileName: string, services: LangiumCoreServices): Promise<T> {
-    return (await extractDocument(fileName, services)).parseResult?.value as T;
-}
+const SEVERITY: Record<number, { label: string; color: (s: string) => string }> = {
+    1: { label: 'error', color: chalk.red },
+    2: { label: 'warning', color: chalk.yellow },
+    3: { label: 'info', color: chalk.blue },
+    4: { label: 'hint', color: chalk.gray },
+};
 
-interface FilePathData {
-    destination: string,
-    name: string
-}
-
-export function extractDestinationAndName(filePath: string, destination: string | undefined): FilePathData {
-    filePath = path.basename(filePath, path.extname(filePath)).replace(/[.-]/g, '');
-    return {
-        destination: destination ?? path.join(path.dirname(filePath), 'generated'),
-        name: path.basename(filePath)
-    };
+/** Prints diagnostics in `file:line:column: severity: message` format. */
+export function printDiagnostics(file: string, diagnostics: Diagnostic[]): void {
+    const sorted = [...diagnostics].sort((a, b) => a.range.start.line - b.range.start.line || a.range.start.character - b.range.start.character);
+    for (const d of sorted) {
+        const severity = SEVERITY[d.severity ?? 1];
+        const location = `${file}:${d.range.start.line + 1}:${d.range.start.character + 1}`;
+        console.log(`${chalk.bold(location)}: ${severity.color(severity.label)}: ${d.message}`);
+    }
 }

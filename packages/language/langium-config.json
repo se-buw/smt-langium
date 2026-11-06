@@ -5,11 +5,8 @@
             "id": "smt",
             "grammar": "src/smt.langium",
             "fileExtensions": [
-                "smt2"
-            ],
-            "textMate": {
-                "out": "syntaxes/smt.tmLanguage.json"
-            }
+                ".smt2"
+            ]
         }
     ],
     "out": "src/generated"

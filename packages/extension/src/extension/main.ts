@@ -1,21 +1,24 @@
 import type { LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node.js';
-import type * as vscode from 'vscode';
+import * as vscode from 'vscode';
 import * as path from 'node:path';
 import { LanguageClient, TransportKind } from 'vscode-languageclient/node.js';
 
-let client: LanguageClient;
+let client: LanguageClient | undefined;
 
 // This function is called when the extension is activated.
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
+    context.subscriptions.push(vscode.commands.registerCommand('smt.restartServer', async () => {
+        await client?.stop();
+        client = await startLanguageClient(context);
+        vscode.window.showInformationMessage('SMT-LIB language server restarted.');
+    }));
     client = await startLanguageClient(context);
 }
 
 // This function is called when the extension is deactivated.
-export function deactivate(): Thenable<void> | undefined {
-    if (client) {
-        return client.stop();
-    }
-    return undefined;
+export async function deactivate(): Promise<void> {
+    await client?.stop();
+    client = undefined;
 }
 
 async function startLanguageClient(context: vscode.ExtensionContext): Promise<LanguageClient> {
@@ -38,14 +41,9 @@ async function startLanguageClient(context: vscode.ExtensionContext): Promise<La
     };
 
     // Create the language client and start the client.
-    const client = new LanguageClient(
-        'smt',
-        'smt',
-        serverOptions,
-        clientOptions
-    );
+    const newClient = new LanguageClient('smt', 'SMT-LIB Language Server', serverOptions, clientOptions);
 
     // Start the client. This will also launch the server
-    await client.start();
-    return client;
+    await newClient.start();
+    return newClient;
 }

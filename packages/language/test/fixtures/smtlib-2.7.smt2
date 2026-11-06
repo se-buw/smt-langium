@@ -1,0 +1,13 @@
+; New in SMT-LIB 2.7: define-const, lambda, @, declare-sort-parameter, '_' in match patterns.
+(set-info :smt-lib-version 2.7)
+(declare-sort-parameter A)
+(declare-fun id (A) A)
+(define-const inc (-> Int Int) (lambda ((x Int)) (+ x 1)))
+(declare-const n Int)
+(assert (= (@ inc n) 5))
+(assert (= (id n) n))
+(declare-datatype Opt (par (T) ((none) (some (get T)))))
+(declare-const o (Opt Int))
+(assert (match o ((none false) ((some _) true))))
+(check-sat-assuming ((> n 0) (not (= n 4))))
+(get-unsat-assumptions)

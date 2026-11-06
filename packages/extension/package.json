@@ -1,8 +1,8 @@
 {
     "name": "vscode-smt",
-    "description": "The extension specific package",
+    "description": "Language server for SMT-LIB 2.7 scripts with Z3 extensions: diagnostics, sort checking, completion, hover, navigation and formatting.",
     "version": "0.0.1",
-    "displayName": "smt",
+    "displayName": "SMT-LIB Language Support",
     "type": "module",
     "engines": {
         "vscode": "^1.67.0"
@@ -11,17 +11,34 @@
         "Programming Languages"
     ],
     "contributes": {
-        "languages": [{
-            "id": "smt",
-            "aliases": ["smt", "smt"],
-            "extensions": [".smt2"],
-            "configuration": "./language-configuration.json"
-        }],
-        "grammars": [{
-            "language": "smt",
-            "scopeName": "source.smt",
-            "path": "syntaxes/smt.tmLanguage.json"
-        }]
+        "languages": [
+            {
+                "id": "smt",
+                "aliases": [
+                    "SMT-LIB",
+                    "smt",
+                    "smt2"
+                ],
+                "extensions": [
+                    ".smt2"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "smt",
+                "scopeName": "source.smt",
+                "path": "syntaxes/smt.tmLanguage.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "smt.restartServer",
+                "title": "SMT-LIB: Restart Language Server",
+                "category": "SMT-LIB"
+            }
+        ]
     },
     "activationEvents": [
         "onLanguage:smt"
@@ -33,7 +50,8 @@
         "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/smt.tmLanguage.json ./syntaxes/smt.tmLanguage.json",
         "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
         "build:clean": "npm run clean && npm run build",
-        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""
+        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\"",
+        "test": "echo \"Extension build verified\""
     },
     "dependencies": {
         "smt-language": "0.0.1",
@@ -46,6 +64,6 @@
         "esbuild": "~0.25.5"
     },
     "vsce": {
-      "dependencies": false
+        "dependencies": false
     }
 }

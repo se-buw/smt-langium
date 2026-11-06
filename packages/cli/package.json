@@ -1,6 +1,6 @@
 {
     "name": "smt-cli",
-    "description": "The cli specific package",
+    "description": "Command line tools for SMT-LIB scripts: validation and AST dumps",
     "version": "0.0.1",
     "type": "module",
     "engines": {
@@ -23,7 +23,8 @@
     "dependencies": {
         "smt-language": "0.0.1",
         "chalk": "~5.3.0",
-        "commander": "~11.1.0"
+        "commander": "~11.1.0",
+        "vscode-languageserver-types": "^3.17.5"
     },
     "volta": {
         "node": "20.19.2",
