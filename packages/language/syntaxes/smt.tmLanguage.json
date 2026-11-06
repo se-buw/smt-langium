@@ -87,11 +87,11 @@
         },
         {
           "name": "constant.numeric.decimal.smt",
-          "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/])-?[0-9]+\\.[0-9]*(?=[\\s()\\\";|]|$)"
+          "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/,])-?[0-9]+\\.[0-9]*(?=[\\s()\\\";|]|$)"
         },
         {
           "name": "constant.numeric.integer.smt",
-          "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/])-?[0-9]+(?=[\\s()\\\";|]|$)"
+          "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/,])-?[0-9]+(?=[\\s()\\\";|]|$)"
         }
       ]
     },
@@ -125,15 +125,15 @@
     },
     "attributes": {
       "name": "entity.other.attribute-name.smt",
-      "match": ":[a-zA-Z0-9~!@$%^&*_\\-+=<>.?/]+"
+      "match": ":[a-zA-Z0-9~!@$%^&*_\\-+=<>.?/,]+"
     },
     "sorts": {
       "name": "support.type.smt",
-      "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/])(Bool|Int|Real|String|RegLan|Array|BitVec|FloatingPoint|Float16|Float32|Float64|Float128|RoundingMode|Seq|Set|Unicode)(?=[\\s()\\\";|]|$)"
+      "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/,])(Bool|Int|Real|String|RegLan|Array|BitVec|FloatingPoint|Float16|Float32|Float64|Float128|RoundingMode|Seq|Set|Unicode)(?=[\\s()\\\";|]|$)"
     },
     "constants": {
       "name": "constant.language.smt",
-      "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/])(true|false|sat|unsat|unknown|RNE|RNA|RTP|RTN|RTZ)(?=[\\s()\\\";|]|$)"
+      "match": "(?<![\\w~!@$%^&*_\\-+=<>.?/,])(true|false|sat|unsat|unknown|RNE|RNA|RTP|RTN|RTZ)(?=[\\s()\\\";|]|$)"
     },
     "parens": {
       "name": "punctuation.section.parens.smt",

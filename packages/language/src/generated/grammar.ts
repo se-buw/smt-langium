@@ -4855,18 +4855,19 @@ export const SmtGrammar = (): Grammar => loadedSmtGrammar ?? (loadedSmtGrammar =
       "name": "KEYWORD",
       "definition": {
         "$type": "RegexToken",
-        "regex": "/:[a-zA-Z0-9~!@$%^&*_\\\\-+=<>.?\\\\/]+/",
+        "regex": "/:[a-zA-Z0-9~!@$%^&*_\\\\-+=<>.?\\\\/,]+/",
         "parenthesized": false
       },
       "fragment": false,
-      "hidden": false
+      "hidden": false,
+      "$comment": "/** Z3 also allows \`,\` in simple symbols and keywords (\`smt2scanner.cpp\`). */"
     },
     {
       "$type": "TerminalRule",
       "name": "SIMPLE_SYMBOL",
       "definition": {
         "$type": "RegexToken",
-        "regex": "/[a-zA-Z~!@$%^&*_\\\\-+=<>.?\\\\/][a-zA-Z0-9~!@$%^&*_\\\\-+=<>.?\\\\/]*/",
+        "regex": "/[a-zA-Z~!@$%^&*_\\\\-+=<>.?\\\\/,][a-zA-Z0-9~!@$%^&*_\\\\-+=<>.?\\\\/,]*/",
         "parenthesized": false
       },
       "fragment": false,

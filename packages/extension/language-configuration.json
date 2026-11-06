@@ -16,7 +16,7 @@
         ["\"", "\""],
         ["|", "|"]
     ],
-    "wordPattern": "[a-zA-Z0-9~!@$%^&*_\\-+=<>.?/:#]+",
+    "wordPattern": "[a-zA-Z0-9~!@$%^&*_\\-+=<>.?/,:#]+",
     "indentationRules": {
         "increaseIndentPattern": "^.*\\((?:[^()\"|;]|\"(?:[^\"]|\"\")*\"|\\|[^|]*\\|)*$",
         "decreaseIndentPattern": "^\\s*\\)"

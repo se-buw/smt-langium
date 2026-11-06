@@ -16,8 +16,8 @@ export const SmtTerminals = {
     BINARY: /#b[01]+/,
     STRING: /"(?:[^"]|"")*"/,
     QUOTED_SYMBOL: /\|[^|\\]*\|/,
-    KEYWORD: /:[a-zA-Z0-9~!@$%^&*_\-+=<>.?\/]+/,
-    SIMPLE_SYMBOL: /[a-zA-Z~!@$%^&*_\-+=<>.?\/][a-zA-Z0-9~!@$%^&*_\-+=<>.?\/]*/,
+    KEYWORD: /:[a-zA-Z0-9~!@$%^&*_\-+=<>.?\/,]+/,
+    SIMPLE_SYMBOL: /[a-zA-Z~!@$%^&*_\-+=<>.?\/,][a-zA-Z0-9~!@$%^&*_\-+=<>.?\/,]*/,
 };
 
 export type SmtTerminalNames = keyof typeof SmtTerminals;
@@ -833,7 +833,7 @@ export function isIndexedSort(item: unknown): item is IndexedSort {
 export type Keyword = ':named' | ':no-pattern' | ':pattern' | ':subterm' | string;
 
 export function isKeyword(item: unknown): item is Keyword {
-    return item === ':named' || item === ':pattern' || item === ':no-pattern' || item === ':subterm' || (typeof item === 'string' && (/:[a-zA-Z0-9~!@$%^&*_\-+=<>.?\/]+/.test(item)));
+    return item === ':named' || item === ':pattern' || item === ':no-pattern' || item === ':subterm' || (typeof item === 'string' && (/:[a-zA-Z0-9~!@$%^&*_\-+=<>.?\/,]+/.test(item)));
 }
 
 /**
@@ -1404,7 +1404,7 @@ export function isSimpleSort(item: unknown): item is SimpleSort {
 export type SmtSymbol = 'apply' | 'assert-soft' | 'check-sat-using' | 'declare-rel' | 'declare-type-var' | 'declare-var' | 'display' | 'eval' | 'get-consequences' | 'get-objectives' | 'lambda' | 'maximize' | 'minimize' | 'query' | 'rule' | 'set-initial-value' | 'simplify' | string;
 
 export function isSmtSymbol(item: unknown): item is SmtSymbol {
-    return item === 'eval' || item === 'simplify' || item === 'assert-soft' || item === 'display' || item === 'query' || item === 'rule' || item === 'maximize' || item === 'minimize' || item === 'check-sat-using' || item === 'apply' || item === 'declare-rel' || item === 'declare-var' || item === 'get-consequences' || item === 'set-initial-value' || item === 'declare-type-var' || item === 'get-objectives' || item === 'lambda' || (typeof item === 'string' && (/[a-zA-Z~!@$%^&*_\-+=<>.?\/][a-zA-Z0-9~!@$%^&*_\-+=<>.?\/]*/.test(item) || /\|[^|\\]*\|/.test(item)));
+    return item === 'eval' || item === 'simplify' || item === 'assert-soft' || item === 'display' || item === 'query' || item === 'rule' || item === 'maximize' || item === 'minimize' || item === 'check-sat-using' || item === 'apply' || item === 'declare-rel' || item === 'declare-var' || item === 'get-consequences' || item === 'set-initial-value' || item === 'declare-type-var' || item === 'get-objectives' || item === 'lambda' || (typeof item === 'string' && (/[a-zA-Z~!@$%^&*_\-+=<>.?\/,][a-zA-Z0-9~!@$%^&*_\-+=<>.?\/,]*/.test(item) || /\|[^|\\]*\|/.test(item)));
 }
 
 /******************************************************************************

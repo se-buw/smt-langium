@@ -411,5 +411,6 @@ terminal BINARY: /#b[01]+/;
 terminal STRING: /"(?:[^"]|"")*"/;
 /** `|...|` may contain anything but `|` and `\`, including line breaks. */
 terminal QUOTED_SYMBOL: /\|[^|\\]*\|/;
-terminal KEYWORD: /:[a-zA-Z0-9~!@$%^&*_\-+=<>.?\/]+/;
-terminal SIMPLE_SYMBOL: /[a-zA-Z~!@$%^&*_\-+=<>.?\/][a-zA-Z0-9~!@$%^&*_\-+=<>.?\/]*/;
+/** Z3 also allows `,` in simple symbols and keywords (`smt2scanner.cpp`). */
+terminal KEYWORD: /:[a-zA-Z0-9~!@$%^&*_\-+=<>.?\/,]+/;
+terminal SIMPLE_SYMBOL: /[a-zA-Z~!@$%^&*_\-+=<>.?\/,][a-zA-Z0-9~!@$%^&*_\-+=<>.?\/,]*/;

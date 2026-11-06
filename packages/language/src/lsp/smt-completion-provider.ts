@@ -29,8 +29,8 @@ const COMMAND_ATTRIBUTES: Record<string, Array<[string, string]>> = {
     'eval': [[':completion', 'Assign arbitrary values to symbols not in the model.'], [':model_index', 'Index of the model for box optimization.']],
 };
 
-/** Words treated as one completion token: SMT-LIB symbols and keywords. */
-const WORD = /[a-zA-Z0-9~!@$%^&*_\-+=<>.?/:]*$/;
+/** Words treated as one completion token: SMT-LIB / Z3 symbols and keywords. */
+const WORD = /[a-zA-Z0-9~!@$%^&*_\-+=<>.?/:,]*$/;
 
 export class SmtCompletionProvider extends DefaultCompletionProvider {
 

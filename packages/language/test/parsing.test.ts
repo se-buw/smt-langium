@@ -48,6 +48,7 @@ describe('accepts valid SMT-LIB 2.7 syntax', () => {
         ['Z3 negative numerals', '(assert (= -5 (- 5)))'],
         ['Z3 parenthesized nullary sort', '(declare-sort U 0)(declare-fun f ((U)) Int)'],
         ['Z3 command names as symbols', '(declare-const eval Int)(declare-const query Int)(assert (= eval query))'],
+        ['Z3 comma in symbols and keywords', '(declare-datatypes () ((Guest a, b, c, d, e)))(set-info :a,b c,d)'],
         ['lambda as a name (pre 2.7)', '(declare-fun lambda () Int)'],
         ['reserved words inside s-expressions', '(set-info :notes (assert check-sat _ !))'],
     ];

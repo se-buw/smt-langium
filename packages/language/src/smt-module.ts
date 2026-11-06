@@ -63,8 +63,8 @@ export const SmtModule: Module<SmtServices, PartialLangiumServices & SmtAddedSer
     parser: {
         LangiumParser: (services) => createSmtParser(services),
         ValueConverter: () => new SmtValueConverter(),
-        // Characters that can be part of an SMT-LIB symbol (used to find the symbol under the cursor).
-        GrammarConfig: (services) => ({ ...createGrammarConfig(services), nameRegexp: /^[a-zA-Z0-9~!@$%^&*_\-+=<>.?/|]$/ })
+        // Characters that can be part of an SMT-LIB / Z3 symbol (used to find the symbol under the cursor).
+        GrammarConfig: (services) => ({ ...createGrammarConfig(services), nameRegexp: /^[a-zA-Z0-9~!@$%^&*_\-+=<>.?/,|]$/ })
     },
     references: {
         ScopeProvider: (services) => new SmtScopeProvider(services),
