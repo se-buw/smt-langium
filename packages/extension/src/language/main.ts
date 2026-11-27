@@ -1,7 +1,7 @@
 import { startLanguageServer } from 'langium/lsp';
 import { NodeFileSystem } from 'langium/node';
 import { createConnection, ProposedFeatures } from 'vscode-languageserver/node.js';
-import { createSmtServices } from 'smt-language';
+import { createSmtServices } from '@se-buw/smt-language';
 
 // Create a connection to the client
 const connection = createConnection(ProposedFeatures.all);

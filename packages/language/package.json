@@ -1,23 +1,50 @@
 {
-    "name": "smt-language",
-    "description": "The language specific package",
-    "version": "0.0.1",
+    "name": "@se-buw/smt-language",
+    "description": "Langium-based language server, parser, sort checker, and validator for SMT-LIB 2.7 scripts with Z3 extensions",
+    "version": "0.1.0",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/se-buw/smt-langium.git",
+        "directory": "packages/language"
+    },
+    "homepage": "https://github.com/se-buw/smt-langium#readme",
+    "bugs": {
+        "url": "https://github.com/se-buw/smt-langium/issues"
+    },
+    "keywords": [
+        "smt",
+        "smt-lib",
+        "smt2",
+        "z3",
+        "langium",
+        "lsp",
+        "language-server",
+        "formal-methods"
+    ],
     "type": "module",
+    "publishConfig": {
+        "access": "public"
+    },
     "engines": {
         "node": ">=20.10.0",
         "npm": ">=10.2.3"
     },
     "files": [
         "out",
-        "src"
+        "syntaxes",
+        "README.md",
+        "LICENSE"
     ],
     "main": "./out/index.js",
     "module": "./out/index.js",
+    "types": "./out/index.d.ts",
     "exports": {
         ".": {
             "types": "./out/index.d.ts",
             "default": "./out/index.js"
-        }
+        },
+        "./syntaxes/smt.tmLanguage.json": "./syntaxes/smt.tmLanguage.json"
     },
     "typesVersions": {
         "*": {
@@ -32,6 +59,7 @@
         "build:clean": "npm run clean && npm run build",
         "langium:generate": "langium generate",
         "langium:watch": "langium generate --watch",
+        "prepack": "npm run langium:generate && tsc -b tsconfig.src.json --force",
         "test": "vitest run"
     },
     "dependencies": {

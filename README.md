@@ -94,9 +94,9 @@ npm run build
 
 ## Usage
 
-### VS Code extension
+### VS Code extension (local development)
 
-Open the repository in VS Code and run the **Run Extension** launch configuration. Files with the extension `.smt2` are handled by the language server. To package the extension, run `npx vsce package` in `packages/extension`.
+Open the repository in VS Code and run the **Run Extension** launch configuration (`F5`) to test the language server on `.smt2` files. For the published VS Code extension with Z3 solver integration, see [smt-z3-vscode](https://github.com/soaibsafi/smt-z3-vscode).
 
 ### Command line
 
@@ -118,7 +118,7 @@ The language package has no Node.js dependencies. Create the services with any L
 import { EmptyFileSystem } from 'langium';
 import { startLanguageServer } from 'langium/lsp';
 import { BrowserMessageReader, BrowserMessageWriter, createConnection } from 'vscode-languageserver/browser.js';
-import { createSmtServices } from 'smt-language';
+import { createSmtServices } from '@se-buw/smt-language';
 
 const connection = createConnection(new BrowserMessageReader(self), new BrowserMessageWriter(self));
 const { shared } = createSmtServices({ connection, ...EmptyFileSystem });
@@ -132,7 +132,7 @@ The language id is `smt`. Copy `packages/language/syntaxes/smt.tmLanguage.json` 
 ```
 smt-langium/
 ├── packages/
-│   ├── language/                      # Language implementation (published as smt-language)
+│   ├── language/                      # Language implementation (published as @se-buw/smt-language)
 │   │   ├── src/
 │   │   │   ├── smt.langium            # Grammar (source of truth)
 │   │   │   ├── smt-module.ts          # Dependency injection: wires all services below

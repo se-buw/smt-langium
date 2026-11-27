@@ -1,5 +1,5 @@
 import type { AstNode } from 'langium';
-import { createSmtServices, SmtLanguageMetaData, type Script } from 'smt-language';
+import { createSmtServices, SmtLanguageMetaData, type Script } from '@se-buw/smt-language';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { NodeFileSystem } from 'langium/node';
