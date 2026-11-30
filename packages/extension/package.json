@@ -57,7 +57,7 @@
         "test": "echo \"Extension build verified\""
     },
     "dependencies": {
-        "@se-buw/smt-language": "0.1.0",
+        "@se-buw/smt-language": "0.2.0",
         "vscode-languageclient": "~9.0.1",
         "vscode-languageserver": "~9.0.1"
     },
